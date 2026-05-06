@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# MyPy / type checkers
+.mypy_cache/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Deployment
+deploy/*.local
+
+# Database
+*.db
+*.db-journal
+*.sqlite3
+
+# Model files
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# Data & logs (runtime generated)
+cloud/data/*
+!cloud/data/.gitkeep
+cloud/logs/*
+!cloud/logs/.gitkeep
+cloud/models/*
+!cloud/models/.gitkeep

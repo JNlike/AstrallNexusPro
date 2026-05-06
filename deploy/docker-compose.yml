@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  cloud:
+    build:
+      context: ../cloud
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - CONFIG_FILE=/app/config.yaml
+      - ZLM_URL=http://zlmediakit:80
+    volumes:
+      - ../cloud/config.yaml:/app/config.yaml
+      - ../cloud/data:/app/data
+      - ../cloud/logs:/app/logs
+      - ../cloud/models:/app/models
+    depends_on:
+      - zlmediakit
+    networks:
+      - astrall-network
+
+  zlmediakit:
+    image: zlmediakit/zlmediakit:latest
+    ports:
+      - "80:80"
+      - "1935:1935"
+      - "554:554"
+      - "8080:8080"
+    volumes:
+      - ./zlm/config.ini:/usr/local/etc/zlmediakit/config.ini
+      - ./zlm/logs:/usr/local/zlmediakit/logs
+      - ./zlm/httpRoot:/usr/local/zlmediakit/httpRoot
+    environment:
+      - ZLM_HOOK_URL=http://cloud:8000/api/v1/hook
+    networks:
+      - astrall-network
+
+networks:
+  astrall-network:
+    driver: bridge

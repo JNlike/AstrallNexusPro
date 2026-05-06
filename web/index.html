@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstrallNexus Dashboard</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/flv.js@1.6.2/dist/flv.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AstrallNexus</h1>
+            <p class="subtitle">泰坦四足机器狗管控平台</p>
+            <div class="connection-status">
+                <span id="conn-video" class="status-dot offline" title="Video"></span>
+                <span id="conn-api" class="status-dot offline" title="API"></span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Left: Device List -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <span>设备列表</span>
+                    <span id="online-count" class="online-badge">在线: 0</span>
+                </div>
+                <div id="device-list" class="device-list">
+                    <div class="device-item placeholder">
+                        <span>加载中...</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center: Video -->
+            <section class="center-panel">
+                <div class="panel">
+                    <div class="panel-header">Video Feed</div>
+                    <div class="video-container">
+                        <video id="video-player" autoplay muted playsinline></video>
+                        <div id="video-overlay" class="video-overlay">
+                            <span>选择设备以查看视频流</span>
+                        </div>
+                        <div id="video-fps" class="video-fps">-- FPS</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Status / Control / Log / Map -->
+            <section class="right-panel">
+                <!-- Robot Status -->
+                <div class="panel">
+                    <div class="panel-header">Robot Status</div>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">设备</span>
+                            <span id="st-device" class="status-value">--</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">状态</span>
+                            <span id="st-status" class="status-value">--</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">电量</span>
+                            <span id="st-battery" class="status-value">--</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">模式</span>
+                            <span id="st-mode" class="status-value">--</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">位置 X</span>
+                            <span id="st-pose-x" class="status-value">--</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">位置 Y</span>
+                            <span id="st-pose-y" class="status-value">--</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">航向角</span>
+                            <span id="st-pose-theta" class="status-value">--</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">加速度</span>
+                            <span id="st-accel" class="status-value">--</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">角速度</span>
+                            <span id="st-gyro" class="status-value">--</span>
+                        </div>
+                    </div>
+                    <div class="battery-bar" id="battery-bar">
+                        <div class="battery-fill" id="battery-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Control -->
+                <div class="panel">
+                    <div class="panel-header">Control</div>
+                    <div class="control-content">
+                        <div class="dpad">
+                            <button class="dpad-btn up" onclick="sendMove(0.5, 0, 0)">&#9650;</button>
+                            <div class="dpad-middle">
+                                <button class="dpad-btn left" onclick="sendMove(0, 0.5, 0)">&#9664;</button>
+                                <button class="dpad-btn stop-btn" onclick="sendStop()">STOP</button>
+                                <button class="dpad-btn right" onclick="sendMove(0, -0.5, 0)">&#9654;</button>
+                            </div>
+                            <button class="dpad-btn down" onclick="sendMove(-0.5, 0, 0)">&#9660;</button>
+                        </div>
+                        <div class="rotation-controls">
+                            <button class="ctrl-btn" onclick="sendMove(0, 0, 0.5)">&#8634; 左转</button>
+                            <button class="ctrl-btn" onclick="sendMove(0, 0, -0.5)">右转 &#8635;</button>
+                        </div>
+                        <div class="mode-controls">
+                            <select id="mode-select">
+                                <option value="idle">空闲</option>
+                                <option value="navigate">导航</option>
+                                <option value="inspect">巡检</option>
+                                <option value="return_home">返回</option>
+                            </select>
+                            <button class="ctrl-btn" onclick="sendMode()">设置模式</button>
+                        </div>
+                        <button class="emergency-btn" onclick="sendStop()">EMERGENCY STOP</button>
+                    </div>
+                </div>
+
+                <!-- Command Log -->
+                <div class="panel">
+                    <div class="panel-header">Command Log</div>
+                    <div id="cmd-log" class="cmd-log"></div>
+                </div>
+
+                <!-- 2D Map -->
+                <div class="panel">
+                    <div class="panel-header">2D Map</div>
+                    <canvas id="map-canvas" width="300" height="300"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="static/js/api.js"></script>
+    <script src="static/js/stream_player.js"></script>
+    <script src="static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+device_id: "titan-001"
+cloud_url: "http://localhost:8000"
+
+sdk:
+  config_path: "astrall_core/configs/robot.yaml"
+
+camera:
+  fps: 15
+  quality: 80
+  target_width: 640
+  target_height: 480
+  upload_every: 3
+
+heartbeat:
+  interval: 10
+
+command_poll:
+  interval: 2

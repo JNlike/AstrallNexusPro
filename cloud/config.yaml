@@ -1,0 +1,20 @@
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+database:
+  db_type: "sqlite"
+  db_path: "./data/app.db"
+
+yolo:
+  model_path: "./models/yolo26n.pt"
+  device: "cuda"
+
+zlmediakit:
+  url: "http://localhost"
+  secret: "your-secret-key"
+  rtmp_push_url: "rtmp://localhost:1935/live/{device_id}"
+
+logging:
+  level: "INFO"
+  path: "./logs"
